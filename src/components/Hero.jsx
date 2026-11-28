@@ -1,3 +1,10 @@
+const stats = [
+  { number: '200+', label: 'International Brands' },
+  { number: '2,000+', label: 'High-Quality Products' },
+  { number: '30,000+', label: 'Happy Customers' },
+]
+
+
 function Hero() {
   return (
     <section className="grid bg-hero">
@@ -35,21 +42,18 @@ function Hero() {
             Shop Now
           </a>
           <ul className="flex gap-md mt-lg">
-            <li className="not-first:pl-md not-first:border-l not-first:border-border">
-              <span className="block text-subtitle font-bold leading-none">200+</span>
-              <span className="block text-caption text-text-muted">International Brands</span>
-            </li>
-            <li className="not-first:pl-md not-first:border-l not-first:border-border">
-              <span className="block text-subtitle font-bold leading-none">2,000+</span>
-              <span className="block text-caption text-text-muted">High-Quality Products</span>
-            </li>
-            <li className="not-first:pl-md not-first:border-l not-first:border-border">
-              <span className="block text-subtitle font-bold leading-none">30,000+</span>
-              <span className="block text-caption text-text-muted">Happy Customers</span>
-            </li>
+            {stats.map((stat) => (
+                <li
+                key={stat.label}
+                className="not-first:pl-md not-first:border-l not-first:border-border"
+                >
+                <span className="block text-subtitle font-bold leading-none">{stat.number}</span>
+                <span className="block text-caption text-text-muted">{stat.label}</span>
+                </li>
+            ))}
           </ul>
         </div>
-      </div>
+      </div>    
     </section>
   )
 }
