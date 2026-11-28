@@ -1,8 +1,13 @@
 import ProductList from './components/ProductList'
 
 function App() {
-  return <ProductList />
+  return (
+    <>
+      <ProductList heading="New Arrivals" group="new" />
+      <hr />
+      <ProductList heading="Top Selling" group="top" />
+    </>
+  )
 }
 
 export default App
-
