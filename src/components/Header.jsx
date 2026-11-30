@@ -8,30 +8,46 @@ function Header() {
       <nav>
         <ul className="flex gap-md">
           <li>
-            <a className="flex items-center gap-sm text-text" href="/category.html">
+            <a
+              className="flex items-center gap-sm text-text"
+              href="/category.html"
+            >
               Shop
               <img src="/images/header/arrow.svg" alt="Відкрити розділ Shop" />
             </a>
           </li>
           <li>
-            <a className="flex items-center gap-sm text-text" href="/category.html">
+            <a
+              className="flex items-center gap-sm text-text"
+              href="/category.html"
+            >
               On Sale
             </a>
           </li>
           <li>
-            <a className="flex items-center gap-sm text-text" href="/category.html">
+            <a
+              className="flex items-center gap-sm text-text"
+              href="/category.html"
+            >
               New Arrivals
             </a>
           </li>
           <li>
-            <a className="flex items-center gap-sm text-text" href="/category.html">
+            <a
+              className="flex items-center gap-sm text-text"
+              href="/category.html"
+            >
               Brands
             </a>
           </li>
         </ul>
       </nav>
       <div className="flex items-center flex-1 bg-surface rounded-pill py-sm px-md">
-        <img className="size-icon" src="/images/header/search.svg" alt="Пошук" />
+        <img
+          className="size-icon"
+          src="/images/header/search.svg"
+          alt="Пошук"
+        />
         <input
           className="flex-1 placeholder:text-text-muted"
           type="search"
@@ -41,14 +57,22 @@ function Header() {
       </div>
       <div className="flex items-center gap-md">
         <a className="cursor-pointer" href="/cart.html">
-          <img className="size-icon" src="/images/header/cart.svg" alt="Кошик" />
+          <img
+            className="size-icon"
+            src="/images/header/cart.svg"
+            alt="Кошик"
+          />
         </a>
         <button className="cursor-pointer" type="button">
-          <img className="size-icon" src="/images/header/profile.svg" alt="Профіль" />
+          <img
+            className="size-icon"
+            src="/images/header/profile.svg"
+            alt="Профіль"
+          />
         </button>
       </div>
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;

@@ -1,9 +1,8 @@
 const stats = [
-  { number: '200+', label: 'International Brands' },
-  { number: '2,000+', label: 'High-Quality Products' },
-  { number: '30,000+', label: 'Happy Customers' },
-]
-
+  { number: "200+", label: "International Brands" },
+  { number: "2,000+", label: "High-Quality Products" },
+  { number: "30,000+", label: "Happy Customers" },
+];
 
 function Hero() {
   return (
@@ -32,8 +31,9 @@ function Hero() {
             Find clothes that matches your style
           </h1>
           <p className="max-w-[36em] mb-lg text-text-muted">
-            Browse through our diverse range of meticulously crafted garments, designed to bring out
-            your individuality and cater to your sense of style.
+            Browse through our diverse range of meticulously crafted garments,
+            designed to bring out your individuality and cater to your sense of
+            style.
           </p>
           <a
             className="inline-block py-xs px-xl rounded-pill bg-bg-dark text-on-dark"
@@ -43,19 +43,23 @@ function Hero() {
           </a>
           <ul className="flex gap-md mt-lg">
             {stats.map((stat) => (
-                <li
+              <li
                 key={stat.label}
                 className="not-first:pl-md not-first:border-l not-first:border-border"
-                >
-                <span className="block text-subtitle font-bold leading-none">{stat.number}</span>
-                <span className="block text-caption text-text-muted">{stat.label}</span>
-                </li>
+              >
+                <span className="block text-subtitle font-bold leading-none">
+                  {stat.number}
+                </span>
+                <span className="block text-caption text-text-muted">
+                  {stat.label}
+                </span>
+              </li>
             ))}
           </ul>
         </div>
-      </div>    
+      </div>
     </section>
-  )
+  );
 }
 
-export default Hero
+export default Hero;

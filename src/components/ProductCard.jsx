@@ -10,7 +10,7 @@ function ProductCard({ title, photo, price, rating, oldPrice, discount }) {
       <div className="flex items-center gap-sm text-caption">
         <span
           className="h-icon-md w-[calc(var(--spacing-icon-md)*5)] bg-[linear-gradient(90deg,var(--color-rating)_calc(var(--rating)/5*100%),var(--color-border)_0)] mask-[url('/images/product-card/star.svg')] mask-repeat-x mask-size-[var(--spacing-icon-md)_var(--spacing-icon-md)]"
-          style={{ '--rating': rating }}
+          style={{ "--rating": rating }}
         ></span>
         <span>{rating.toFixed(1)}/5</span>
       </div>
@@ -24,7 +24,7 @@ function ProductCard({ title, photo, price, rating, oldPrice, discount }) {
         )}
       </div>
     </a>
-  )
+  );
 }
 
-export default ProductCard
+export default ProductCard;

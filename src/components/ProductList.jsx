@@ -1,13 +1,13 @@
-import ProductCard from './ProductCard'
-import { products } from '../data/products'
+import ProductCard from "./ProductCard";
+import { products } from "../data/products";
 
 function ProductList({ heading, group }) {
-  const newProducts = products.filter((product) => product.group === group)
+  const newProducts = products.filter((product) => product.group === group);
 
   return (
     <section className="py-xl">
       <h2 className="mb-2xl font-heading text-title leading-none text-center uppercase">
-        { heading }
+        {heading}
       </h2>
       <div className="grid grid-cols-4 gap-md">
         {newProducts.map((product) => (
@@ -21,7 +21,7 @@ function ProductList({ heading, group }) {
         View All
       </a>
     </section>
-  )
+  );
 }
 
-export default ProductList
+export default ProductList;

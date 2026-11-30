@@ -1,8 +1,6 @@
 function Newsletter() {
-    return (
-         <section
-      className="flex justify-between items-center py-lg px-2xl rounded-md bg-bg-dark"
-    >
+  return (
+    <section className="flex justify-between items-center py-lg px-2xl rounded-md bg-bg-dark">
       <h2 className="font-heading text-subtitle text-on-dark">
         STAY UPTO DATE ABOUT OUR LATEST OFFERS
       </h2>
@@ -23,8 +21,7 @@ function Newsletter() {
         </button>
       </form>
     </section>
-    )
+  );
 }
 
-
-export default Newsletter
+export default Newsletter;

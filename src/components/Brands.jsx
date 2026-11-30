@@ -1,11 +1,10 @@
 const brands = [
-{ src: '/images/brands/calvin-klein.svg', alt: 'Calvin-Klein' },
-{ src: '/images/brands/gucci.svg', alt: 'Gucci' },
-{ src: '/images/brands/prada.svg', alt: 'Prada' },
-{ src: '/images/brands/zara.svg', alt: 'Zara' },
-{ src: '/images/brands/versace.svg', alt: 'Versace' },
-]
-
+  { src: "/images/brands/calvin-klein.svg", alt: "Calvin-Klein" },
+  { src: "/images/brands/gucci.svg", alt: "Gucci" },
+  { src: "/images/brands/prada.svg", alt: "Prada" },
+  { src: "/images/brands/zara.svg", alt: "Zara" },
+  { src: "/images/brands/versace.svg", alt: "Versace" },
+];
 
 function Brands() {
   return (
@@ -18,7 +17,7 @@ function Brands() {
         ))}
       </ul>
     </section>
-  )
+  );
 }
 
-export default Brands
+export default Brands;
