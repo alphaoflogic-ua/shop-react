@@ -1,3 +1,4 @@
+import PromoBar from "./components/PromoBar";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Brands from "./components/Brands";
@@ -8,6 +9,7 @@ import Footer from "./components/Footer";
 function App() {
   return (
     <>
+      <PromoBar />
       <div className="max-w-page mx-auto px-gutter">
         <Header />
       </div>
