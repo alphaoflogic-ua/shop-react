@@ -1,6 +1,8 @@
-import Header from './components/Header'
+import Header from  './components/Header'
 import Hero from './components/Hero'
 import ProductList from './components/ProductList'
+import Brands from './components/Brands'
+
 
 function App() {
   return (
@@ -9,6 +11,7 @@ function App() {
         <Header />
       </div>
       <Hero />
+      <Brands />
       <ProductList heading="New Arrivals" group="new" />
       <hr />
       <ProductList heading="Top Selling" group="top" />
