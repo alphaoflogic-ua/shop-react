@@ -1,42 +1,32 @@
+import { Link } from "react-router";
+
 function Header() {
   return (
     <header className="flex items-center gap-lg py-6">
-      <a className="font-heading text-logo text-text" href="/index.html">
+      <Link className="font-heading text-logo text-text" to="/">
         SHOP.CO
-      </a>
+      </Link>
 
       <nav>
         <ul className="flex gap-md">
           <li>
-            <a
-              className="flex items-center gap-sm text-text"
-              href="/category.html"
-            >
+            <a className="flex items-center gap-sm text-text" href="#">
               Shop
               <img src="/images/header/arrow.svg" alt="Відкрити розділ Shop" />
             </a>
           </li>
           <li>
-            <a
-              className="flex items-center gap-sm text-text"
-              href="/category.html"
-            >
+            <a className="flex items-center gap-sm text-text" href="#">
               On Sale
             </a>
           </li>
           <li>
-            <a
-              className="flex items-center gap-sm text-text"
-              href="/category.html"
-            >
+            <a className="flex items-center gap-sm text-text" href="#">
               New Arrivals
             </a>
           </li>
           <li>
-            <a
-              className="flex items-center gap-sm text-text"
-              href="/category.html"
-            >
+            <a className="flex items-center gap-sm text-text" href="#">
               Brands
             </a>
           </li>
@@ -56,13 +46,13 @@ function Header() {
         />
       </div>
       <div className="flex items-center gap-md">
-        <a className="cursor-pointer" href="/cart.html">
+        <Link to="/cart" className="cursor-pointer">
           <img
             className="size-icon"
             src="/images/header/cart.svg"
             alt="Кошик"
           />
-        </a>
+        </Link>
         <button className="cursor-pointer" type="button">
           <img
             className="size-icon"

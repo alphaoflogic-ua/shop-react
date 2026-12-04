@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const columns = [
   { title: "Company", links: ["About", "Features", "Works", "Career"] },
   {
@@ -45,9 +47,9 @@ function Footer() {
       <div className="max-w-page mx-auto px-gutter">
         <div className="flex gap-xl">
           <div className="flex-1">
-            <a className="font-heading text-logo text-text" href="/">
+            <Link to="/" className="font-heading text-logo text-text">
               SHOP.CO
-            </a>
+            </Link>
             <p className="text-text-muted text-caption">
               We have clothes that suits your style and which you’re proud to
               wear. From women to men.
