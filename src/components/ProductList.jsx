@@ -11,7 +11,7 @@ function ProductList({ heading, group }) {
       </h2>
       <div className="grid grid-cols-4 gap-md">
         {newProducts.map((product) => (
-          <ProductCard key={product.title} {...product} />
+          <ProductCard key={product.id} {...product} />
         ))}
       </div>
       <a

@@ -1,37 +1,12 @@
 import { Link } from "react-router";
-import { cartItems } from "../data/cart";
 import { useState } from "react";
+import { useCart } from "../context/useCart";
 
 function CartPage() {
-  const [items, setItems] = useState(cartItems);
+  const { cart, increaseQuantity, decreaseQuantity, removeItem } = useCart();
   const [discountPercent, setDiscountPercent] = useState(20);
-  function increaseQuantity(id) {
-    setItems(
-      items.map((item) => {
-        if (item.id === id) {
-          return { ...item, quantity: item.quantity + 1 };
-        }
-        return item;
-      }),
-    );
-  }
 
-  function decreaseQuantity(id) {
-    setItems(
-      items.map((item) => {
-        if (item.id === id) {
-          return { ...item, quantity: item.quantity - 1 };
-        }
-        return item;
-      }),
-    );
-  }
-
-  function removeItem(id) {
-    setItems(items.filter((item) => item.id !== id));
-  }
-
-  const subtotal = items.reduce((sum, item) => {
+  const subtotal = cart.reduce((sum, item) => {
     return sum + item.price * item.quantity;
   }, 0);
 
@@ -67,24 +42,24 @@ function CartPage() {
         <Link to="/">Home</Link> &gt; <span className="text-black">Cart</span>
       </p>
       <h1 className="my-6 text-[40px] font-black uppercase">YOUR CART</h1>
-      {items.length === 0 ? (
+      {cart.length === 0 ? (
         <p>Your cart is empty.</p>
       ) : (
         <div className="flex gap-5">
           <ul className="flex-1 divide-y divide-black/10 rounded-2xl border border-black/10 px-6">
-            {items.map((item) => (
+            {cart.map((item) => (
               <li className="flex gap-4 py-5" key={item.id}>
                 <img
-                  src={item.image}
-                  alt={item.name}
+                  src={item.photo}
+                  alt={item.title}
                   className="h-31 w-31 rounded-xl object-cover"
                 />
                 <div className="flex flex-1 flex-col justify-between">
                   <div>
-                    <p className="text-xl font-bold">{item.name}</p>
+                    <p className="text-xl font-bold">{item.title}</p>
                     <div className="text-sm text-black/60">
-                      <p>Size: {item.size}</p>
-                      <p>Color: {item.color}</p>
+                      {item.size && <p>Size: {item.size}</p>}
+                      {item.color && <p>Color: {item.color}</p>}
                     </div>
                   </div>
                   <p className="text-2xl font-bold">${item.price}</p>
@@ -166,7 +141,7 @@ function CartPage() {
             <button className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-black py-4 text-white">
               Go to Checkout
               <img src="/images/cart/arrow.svg" alt="" className="h-5 w-5" />
-            </button> 
+            </button>
           </div>
         </div>
       )}
