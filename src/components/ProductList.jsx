@@ -1,5 +1,6 @@
 import ProductCard from "./ProductCard";
 import { products } from "../data/products";
+import { Link } from "react-router";
 
 function ProductList({ heading, group }) {
   const newProducts = products.filter((product) => product.group === group);
@@ -14,12 +15,12 @@ function ProductList({ heading, group }) {
           <ProductCard key={product.id} {...product} />
         ))}
       </div>
-      <a
+      <Link
         className="block w-fit mx-auto mt-lg py-xs px-2xl border border-border rounded-pill text-text"
         href="/category.html"
       >
         View All
-      </a>
+      </Link>
     </section>
   );
 }

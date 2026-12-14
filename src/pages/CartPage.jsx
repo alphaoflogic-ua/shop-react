@@ -4,7 +4,7 @@ import { useCart } from "../context/useCart";
 
 function CartPage() {
   const { cart, increaseQuantity, decreaseQuantity, removeItem } = useCart();
-  const [discountPercent, setDiscountPercent] = useState(20);
+  const [discountPercent, setDiscountPercent] = useState(0);
 
   const subtotal = cart.reduce((sum, item) => {
     return sum + item.price * item.quantity;
@@ -99,12 +99,14 @@ function CartPage() {
                 <span className="text-black/60">Subtotal</span>
                 <span className="font-bold">${subtotal}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-black/60">
-                  Discount (-{discountPercent}%)
-                </span>
-                <span className="font-bold text-red-500">-${discount}</span>
-              </div>
+              {discountPercent > 0 && (
+                <div className="flex justify-between">
+                  <span className="text-black/60">
+                    Discount (-{discountPercent}%)
+                  </span>
+                  <span className="font-bold text-red-500">-${discount}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span className="text-black/60">Delivery Fee</span>
                 <span className="font-bold">${deliveryFee}</span>

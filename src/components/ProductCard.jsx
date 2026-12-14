@@ -1,11 +1,12 @@
 import { useCart } from "../context/useCart";
+import { Link } from "react-router";
 
 function ProductCard({ id, title, photo, price, rating, oldPrice, discount }) {
   const { addToCart } = useCart();
 
   return (
     <div className="flex flex-col gap-sm">
-      <a className="flex flex-col gap-sm" href="/product.html">
+      <Link className="flex flex-col gap-sm" to="/">
         <img
           className="w-full object-cover rounded-md bg-product-bg aspect-square"
           src={photo}
@@ -28,7 +29,7 @@ function ProductCard({ id, title, photo, price, rating, oldPrice, discount }) {
             </span>
           )}
         </div>
-      </a>
+      </Link>
       <button
         onClick={() => addToCart({ id, title, photo, price })}
         className="w-full py-sm rounded-pill border border-border text-text font-medium cursor-pointer transition-colors hover:bg-surface"

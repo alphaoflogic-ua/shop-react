@@ -1,3 +1,5 @@
+import { Link } from "react-router";
+
 const stats = [
   { number: "200+", label: "International Brands" },
   { number: "2,000+", label: "High-Quality Products" },
@@ -35,12 +37,12 @@ function Hero() {
             designed to bring out your individuality and cater to your sense of
             style.
           </p>
-          <a
+          <Link
             className="inline-block py-xs px-xl rounded-pill bg-bg-dark text-on-dark"
-            href="/category.html"
+            to="/"
           >
             Shop Now
-          </a>
+          </Link>
           <ul className="flex gap-md mt-lg">
             {stats.map((stat) => (
               <li
