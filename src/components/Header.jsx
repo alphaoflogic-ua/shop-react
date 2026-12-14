@@ -1,6 +1,10 @@
 import { Link } from "react-router";
+import { useCart } from "../context/useCart";
 
 function Header() {
+  const { cart } = useCart();
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <header className="flex items-center gap-lg py-6">
       <Link className="font-heading text-logo text-text" to="/">
@@ -46,12 +50,17 @@ function Header() {
         />
       </div>
       <div className="flex items-center gap-md">
-        <Link to="/cart" className="cursor-pointer">
+        <Link to="/cart" className="relative cursor-pointer">
           <img
             className="size-icon"
             src="/images/header/cart.svg"
             alt="Кошик"
           />
+          {totalItems > 0 && (
+            <span className="absolute -top-1 -right-1 flex items-center justify-center size-4 rounded-full bg-black text-white text-xs">
+              {totalItems}
+            </span>
+          )}
         </Link>
         <button className="cursor-pointer" type="button">
           <img

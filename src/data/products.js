@@ -1,5 +1,6 @@
 export const products = [
   {
+    id: 1,
     title: 'T-shirt with Tape Details',
     photo: '/images/product-card/tshirt-tape.png',
     price: 120,
@@ -7,6 +8,7 @@ export const products = [
     group: 'new',
   },
   {
+    id: 2,
     title: 'Skinny Fit Jeans',
     photo: '/images/product-card/jeans.png',
     price: 240,
@@ -16,6 +18,7 @@ export const products = [
     group: 'new',
   },
   {
+    id: 3,
     title: 'Checkered Shirt',
     photo: '/images/product-card/checkered-shirt.png',
     price: 180,
@@ -23,6 +26,7 @@ export const products = [
     group: 'new',
   },
   {
+    id: 4,
     title: 'Sleeve Striped T-shirt',
     photo: '/images/product-card/sleeve-striped-tshirt.png',
     price: 130,
@@ -32,6 +36,7 @@ export const products = [
     group: 'new',
   },
   {
+    id: 5,
     title: 'Vertical Striped Shirt',
     photo: '/images/product-card/vertical-striped-shirt.png',
     price: 212,
@@ -41,6 +46,7 @@ export const products = [
     group: 'top',
   },
   {
+    id: 6,
     title: 'Courage Graphic T-shirt',
     photo: '/images/product-card/courage-tshirt.png',
     price: 145,
@@ -48,6 +54,7 @@ export const products = [
     group: 'top',
   },
   {
+    id: 7,
     title: 'Loose Fit Bermuda Shorts',
     photo: '/images/product-card/bermuda-shorts.png',
     price: 80,
@@ -55,6 +62,7 @@ export const products = [
     group: 'top',
   },
   {
+    id: 8,
     title: 'Faded Skinny Jeans',
     photo: '/images/product-card/faded-jeans.png',
     price: 210,
