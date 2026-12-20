@@ -2,21 +2,15 @@ import { Link } from "react-router";
 import { useState } from "react";
 import { useCart } from "../context/useCart";
 import { promoCodes } from "../data/promoCodes";
+import { getCartTotals, DELIVERY_FEE } from "../utils/cart";
 
 function CartPage() {
   const { cart, increaseQuantity, decreaseQuantity, removeItem } = useCart();
   const [discountPercent, setDiscountPercent] = useState(0);
 
-  const subtotal = cart.reduce((sum, item) => {
-    return sum + item.price * item.quantity;
-  }, 0);
-
-  const discount = Math.round((subtotal * discountPercent) / 100);
-  const deliveryFee = 15;
-  const total = subtotal - discount + deliveryFee;
+  const { subtotal, discount, total } = getCartTotals(cart, discountPercent);
 
   const [promoCode, setPromoCode] = useState("");
-
 
   function applyPromo() {
     const code = promoCode.trim().toUpperCase();
@@ -111,7 +105,7 @@ function CartPage() {
               )}
               <div className="flex justify-between">
                 <span className="text-black/60">Delivery Fee</span>
-                <span className="font-bold">${deliveryFee}</span>
+                <span className="font-bold">${DELIVERY_FEE}</span>
               </div>
               <hr className="border-black/10" />
               <div className="flex justify-between">
