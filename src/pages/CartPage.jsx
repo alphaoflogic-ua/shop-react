@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { useState } from "react";
 import { useCart } from "../context/useCart";
+import { promoCodes } from "../data/promoCodes";
 
 function CartPage() {
   const { cart, increaseQuantity, decreaseQuantity, removeItem } = useCart();
@@ -16,17 +17,18 @@ function CartPage() {
 
   const [promoCode, setPromoCode] = useState("");
 
+
   function applyPromo() {
     const code = promoCode.trim().toUpperCase();
-    if (code === "SHOP30") {
-      setDiscountPercent(30);
-      setPromoError(false);
-    } else if (code === "SHOP50") {
-      setDiscountPercent(50);
-      setPromoError(false);
-    } else {
+    const percent = promoCodes[code];
+
+    if (percent === undefined) {
       setPromoError(true);
+      return;
     }
+
+    setDiscountPercent(percent);
+    setPromoError(false);
   }
 
   const [promoError, setPromoError] = useState(false);
