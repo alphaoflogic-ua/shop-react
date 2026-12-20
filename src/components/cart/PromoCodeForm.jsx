@@ -38,7 +38,7 @@ function PromoCodeForm({ onApply }) {
             placeholder="Add promo code"
             value={promoCode}
             onChange={handleChange}
-            className="w-full rounded-full bg-[#F0F0F0] py-3 pr-5 pl-12 outline-none"
+            className="w-full rounded-full bg-surface py-3 pr-5 pl-12 outline-none"
           />
         </div>
         <button className="rounded-full bg-black px-8 py-3 text-white">

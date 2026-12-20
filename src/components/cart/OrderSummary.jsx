@@ -9,11 +9,11 @@ function OrderSummary({
   onApplyPromo,
 }) {
   return (
-    <div className="w-96 self-start rounded-2xl border border-black/10 p-6">
+    <div className="w-96 self-start rounded-2xl border border-border p-6">
       <h2 className="text-2xl font-bold">Order Summary</h2>
       <div className="mt-6 flex flex-col gap-5 text-xl">
         <div className="flex justify-between">
-          <span className="text-black/60">Subtotal</span>
+          <span className="text-text-muted">Subtotal</span>
           <span className="font-bold">${subtotal}</span>
         </div>
         {discountPercent > 0 && (
@@ -28,7 +28,7 @@ function OrderSummary({
           <span className="text-black/60">Delivery Fee</span>
           <span className="font-bold">${DELIVERY_FEE}</span>
         </div>
-        <hr className="border-black/10" />
+        <hr className="border-border" />
         <div className="flex justify-between">
           <span>Total</span>
           <span className="text-2xl font-bold">${total}</span>

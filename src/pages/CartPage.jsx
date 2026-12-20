@@ -12,8 +12,8 @@ function CartPage() {
   const { subtotal, discount, total } = getCartTotals(cart, discountPercent);
 
   return (
-    <div className="mx-auto max-w-[1040px]">
-      <p className="mt-6 text-black/60">
+    <div className="mx-auto max-w-page px-gutter">
+      <p className="mt-6 text-text-muted">
         <Link to="/">Home</Link> &gt; <span className="text-black">Cart</span>
       </p>
       <h1 className="my-6 text-[40px] font-black uppercase">YOUR CART</h1>
@@ -21,7 +21,7 @@ function CartPage() {
         <p>Your cart is empty.</p>
       ) : (
         <div className="flex gap-5">
-          <ul className="flex-1 divide-y divide-black/10 rounded-2xl border border-black/10 px-6">
+          <ul className="flex-1 divide-y divide-border rounded-2xl border border-border px-6">
             {cart.map((item) => (
               <CartItem
                 key={item.id}

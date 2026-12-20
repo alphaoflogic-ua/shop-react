@@ -11,7 +11,7 @@ function CartItem({ item, onDecrease, onIncrease, onRemove }) {
       <div className="flex flex-1 flex-col justify-between">
         <div>
           <p className="text-xl font-bold">{item.title}</p>
-          <div className="text-sm text-black/60">
+          <div className="text-sm text-text-muted">
             {item.size && <p>Size: {item.size}</p>}
             {item.color && <p>Color: {item.color}</p>}
           </div>

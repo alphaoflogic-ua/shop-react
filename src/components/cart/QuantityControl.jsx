@@ -1,6 +1,6 @@
 function QuantityControl({ value, onDecrease, onIncrease }) {
   return (
-    <div className="flex items-center gap-4 rounded-full bg-[#F0F0F0] px-4 py-2">
+    <div className="flex items-center gap-4 rounded-full bg-surface px-4 py-2">
       <button
         onClick={onDecrease}
         disabled={value === 1}
