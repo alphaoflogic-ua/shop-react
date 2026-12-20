@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useCart } from "../context/useCart";
 import { promoCodes } from "../data/promoCodes";
 import { getCartTotals, DELIVERY_FEE } from "../utils/cart";
-import QuantityControl from "../components/cart/QuantityControl";
+import CartItem from "../components/cart/CartItem";
 
 function CartPage() {
   const { cart, increaseQuantity, decreaseQuantity, removeItem } = useCart();
@@ -45,41 +45,13 @@ function CartPage() {
         <div className="flex gap-5">
           <ul className="flex-1 divide-y divide-black/10 rounded-2xl border border-black/10 px-6">
             {cart.map((item) => (
-              <li className="flex gap-4 py-5" key={item.id}>
-                <img
-                  src={item.photo}
-                  alt={item.title}
-                  className="h-31 w-31 rounded-xl object-cover"
-                />
-                <div className="flex flex-1 flex-col justify-between">
-                  <div>
-                    <p className="text-xl font-bold">{item.title}</p>
-                    <div className="text-sm text-black/60">
-                      {item.size && <p>Size: {item.size}</p>}
-                      {item.color && <p>Color: {item.color}</p>}
-                    </div>
-                  </div>
-                  <p className="text-2xl font-bold">${item.price}</p>
-                </div>
-
-                <div className="flex flex-col items-end justify-between">
-                  <button
-                    onClick={() => removeItem(item.id)}
-                    aria-label="Delete"
-                  >
-                    <img
-                      src="/images/cart/delete.svg"
-                      alt=""
-                      className="h-5 w-5"
-                    />
-                  </button>
-                  <QuantityControl
-                    value={item.quantity}
-                    onDecrease={() => decreaseQuantity(item.id)}
-                    onIncrease={() => increaseQuantity(item.id)}
-                  />
-                </div>
-              </li>
+              <CartItem
+                key={item.id}
+                item={item}
+                onDecrease={() => decreaseQuantity(item.id)}
+                onIncrease={() => increaseQuantity(item.id)}
+                onRemove={() => removeItem(item.id)}
+              />
             ))}
           </ul>
 
