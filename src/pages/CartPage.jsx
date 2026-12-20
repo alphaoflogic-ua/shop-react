@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useCart } from "../context/useCart";
 import { promoCodes } from "../data/promoCodes";
 import { getCartTotals, DELIVERY_FEE } from "../utils/cart";
+import QuantityControl from "../components/cart/QuantityControl";
 
 function CartPage() {
   const { cart, increaseQuantity, decreaseQuantity, removeItem } = useCart();
@@ -72,17 +73,11 @@ function CartPage() {
                       className="h-5 w-5"
                     />
                   </button>
-                  <div className="flex items-center gap-4 rounded-full bg-[#F0F0F0] px-4 py-2">
-                    <button
-                      onClick={() => decreaseQuantity(item.id)}
-                      disabled={item.quantity === 1}
-                      className="disabled:opacity-40"
-                    >
-                      -
-                    </button>
-                    <span>{item.quantity}</span>
-                    <button onClick={() => increaseQuantity(item.id)}>+</button>
-                  </div>
+                  <QuantityControl
+                    value={item.quantity}
+                    onDecrease={() => decreaseQuantity(item.id)}
+                    onIncrease={() => increaseQuantity(item.id)}
+                  />
                 </div>
               </li>
             ))}
