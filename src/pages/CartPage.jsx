@@ -1,37 +1,15 @@
 import { Link } from "react-router";
 import { useState } from "react";
 import { useCart } from "../context/useCart";
-import { promoCodes } from "../data/promoCodes";
-import { getCartTotals, DELIVERY_FEE } from "../utils/cart";
+import { getCartTotals } from "../utils/cart";
 import CartItem from "../components/cart/CartItem";
+import OrderSummary from "../components/cart/OrderSummary";
 
 function CartPage() {
   const { cart, increaseQuantity, decreaseQuantity, removeItem } = useCart();
   const [discountPercent, setDiscountPercent] = useState(0);
 
   const { subtotal, discount, total } = getCartTotals(cart, discountPercent);
-
-  const [promoCode, setPromoCode] = useState("");
-
-  function applyPromo() {
-    const code = promoCode.trim().toUpperCase();
-    const percent = promoCodes[code];
-
-    if (percent === undefined) {
-      setPromoError(true);
-      return;
-    }
-
-    setDiscountPercent(percent);
-    setPromoError(false);
-  }
-
-  const [promoError, setPromoError] = useState(false);
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    applyPromo();
-  }
 
   return (
     <div className="mx-auto max-w-[1040px]">
@@ -55,59 +33,13 @@ function CartPage() {
             ))}
           </ul>
 
-          <div className="w-96 self-start rounded-2xl border border-black/10 p-6">
-            <h2 className="text-2xl font-bold">Order Summary</h2>
-            <div className="mt-6 flex flex-col gap-5 text-xl">
-              <div className="flex justify-between">
-                <span className="text-black/60">Subtotal</span>
-                <span className="font-bold">${subtotal}</span>
-              </div>
-              {discountPercent > 0 && (
-                <div className="flex justify-between">
-                  <span className="text-black/60">
-                    Discount (-{discountPercent}%)
-                  </span>
-                  <span className="font-bold text-red-500">-${discount}</span>
-                </div>
-              )}
-              <div className="flex justify-between">
-                <span className="text-black/60">Delivery Fee</span>
-                <span className="font-bold">${DELIVERY_FEE}</span>
-              </div>
-              <hr className="border-black/10" />
-              <div className="flex justify-between">
-                <span>Total</span>
-                <span className="text-2xl font-bold">${total}</span>
-              </div>
-            </div>
-
-            <form onSubmit={handleSubmit} className="mt-6 flex gap-3">
-              <div className="relative min-w-0 flex-1">
-                <img
-                  src="/images/cart/tag.svg"
-                  alt=""
-                  className="absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2"
-                />
-                <input
-                  placeholder="Add promo code"
-                  value={promoCode}
-                  onChange={(event) => setPromoCode(event.target.value)}
-                  className="w-full rounded-full bg-[#F0F0F0] py-3 pr-5 pl-12 outline-none"
-                />
-              </div>
-              <button className="rounded-full bg-black px-8 py-3 text-white">
-                Apply
-              </button>
-            </form>
-            {promoError ? (
-              <p className="mt-2 text-sm text-red-500">Promo code not found</p>
-            ) : null}
-
-            <button className="mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-black py-4 text-white">
-              Go to Checkout
-              <img src="/images/cart/arrow.svg" alt="" className="h-5 w-5" />
-            </button>
-          </div>
+          <OrderSummary
+            subtotal={subtotal}
+            discount={discount}
+            discountPercent={discountPercent}
+            total={total}
+            onApplyPromo={setDiscountPercent}
+          />
         </div>
       )}
     </div>
