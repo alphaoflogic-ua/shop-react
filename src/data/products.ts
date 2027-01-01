@@ -1,4 +1,15 @@
-export const products = [
+export type Product = {
+  id: number;
+  title: string;
+  photo: string;
+  price: number;
+  rating: number;
+  group: 'new' | 'top';
+  oldPrice?: number;
+  discount?: number;
+};
+
+export const products: Product[] = [
   {
     id: 1,
     title: 'T-shirt with Tape Details',
